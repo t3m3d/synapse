@@ -174,6 +174,24 @@ apply_overlay() {
   apply_startpage_patch
   apply_session_recovery_patch
   apply_settings_branding_patch
+  local addons_patch="$workspace/overlay/privacy/synapse-addons-branding.patch"
+  if git -C "$firefox_root" apply --check "$addons_patch" >/dev/null 2>&1; then
+    git -C "$firefox_root" apply "$addons_patch"
+  elif ! git -C "$firefox_root" apply --reverse --check "$addons_patch" >/dev/null 2>&1; then
+    fail "add-ons branding patch no longer applies cleanly"
+  fi
+  local ai_patch="$workspace/overlay/privacy/synapse-ai-branding.patch"
+  if git -C "$firefox_root" apply --check "$ai_patch" >/dev/null 2>&1; then
+    git -C "$firefox_root" apply "$ai_patch"
+  elif ! git -C "$firefox_root" apply --reverse --check "$ai_patch" >/dev/null 2>&1; then
+    fail "AI settings branding patch no longer applies cleanly"
+  fi
+  local extensions_panel_patch="$workspace/overlay/privacy/synapse-extensions-panel-branding.patch"
+  if git -C "$firefox_root" apply --check "$extensions_panel_patch" >/dev/null 2>&1; then
+    git -C "$firefox_root" apply "$extensions_panel_patch"
+  elif ! git -C "$firefox_root" apply --reverse --check "$extensions_panel_patch" >/dev/null 2>&1; then
+    fail "extensions panel branding patch no longer applies cleanly"
+  fi
   install_mozconfig
   printf 'Apply: complete\n'
 }

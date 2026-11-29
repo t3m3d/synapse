@@ -330,6 +330,9 @@ func applyOverlay() {
     applyPatch(overlayPatch("synapse-startpage-label.patch"), "start page label")
     applyPatch(overlayPatch("synapse-session-recovery.patch"), "session recovery popup")
     applyPatch(overlayPatch("synapse-settings-branding.patch"), "settings branding")
+    applyPatch(overlayPatch("synapse-addons-branding.patch"), "add-ons branding")
+    applyPatch(overlayPatch("synapse-ai-branding.patch"), "AI settings branding")
+    applyPatch(overlayPatch("synapse-extensions-panel-branding.patch"), "extensions panel branding")
     installMozconfig()
     print("Apply: complete")
 }
