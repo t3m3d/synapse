@@ -445,3 +445,4 @@ FodyWeavers.xsd
 
 # Local build instructions
 /SYNAPSE-BUILD-LOCAL.md
+dist/

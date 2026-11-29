@@ -1,0 +1,28 @@
+diff --git a/browser/components/preferences/config/aiFeatures.mjs b/browser/components/preferences/config/aiFeatures.mjs
+--- a/browser/components/preferences/config/aiFeatures.mjs
++++ b/browser/components/preferences/config/aiFeatures.mjs
+@@ -1319,7 +1319,9 @@
+           {
+             control: "img",
+             controlAttrs: {
+-              src: "chrome://browser/skin/preferences/fox-ai.svg",
++              src: "chrome://branding/content/about-logo.svg",
++              width: 64,
++              height: 64,
+             },
+           },
+         ],
+diff --git a/browser/themes/shared/preferences/preferences.css b/browser/themes/shared/preferences/preferences.css
+--- a/browser/themes/shared/preferences/preferences.css
++++ b/browser/themes/shared/preferences/preferences.css
+@@ -1491,7 +1491,9 @@
+   > img {
+     position: fixed;
+     position-anchor: --ai-controls-description;
+-    inset-block-end: anchor(end);
++    inset-block-start: anchor(center);
++    inset-block-end: auto;
++    translate: 0 -50%;
+     inset-inline-end: anchor(end);
+     margin-inline-end: var(--space-large);
+   }

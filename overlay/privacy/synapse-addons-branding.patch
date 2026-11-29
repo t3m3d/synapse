@@ -1,0 +1,48 @@
+diff --git a/toolkit/mozapps/extensions/content/components/addon-list.mjs b/toolkit/mozapps/extensions/content/components/addon-list.mjs
+--- a/toolkit/mozapps/extensions/content/components/addon-list.mjs
++++ b/toolkit/mozapps/extensions/content/components/addon-list.mjs
+@@ -247,7 +247,7 @@
+     let emptyExtensionsListPromo = document.createElement("addons-promo");
+     emptyExtensionsListPromo.id = "empty-addons-promo";
+     emptyExtensionsListPromo.imageSrc =
+-      "chrome://mozapps/skin/extensions/kit-addons.svg";
++      "chrome://branding/content/about-logo.svg";
+     emptyExtensionsListPromo.imageAlignment = "start";
+     emptyExtensionsListPromo.textCentered = true;
+     document.l10n.setAttributes(
+diff --git a/toolkit/mozapps/extensions/content/components/recommended-extensions-footer.mjs b/toolkit/mozapps/extensions/content/components/recommended-extensions-footer.mjs
+--- a/toolkit/mozapps/extensions/content/components/recommended-extensions-footer.mjs
++++ b/toolkit/mozapps/extensions/content/components/recommended-extensions-footer.mjs
+@@ -16,7 +16,7 @@
+           ></button>
+         </div>
+         <addons-promo
+-          imagesrc="chrome://mozapps/skin/extensions/kit-addons.svg"
++          imagesrc="chrome://branding/content/about-logo.svg"
+           imagealignment="end"
+           data-l10n-id="find-more-extensions-promo"
+         >
+diff --git a/toolkit/mozapps/extensions/content/components/recommended-footer.mjs b/toolkit/mozapps/extensions/content/components/recommended-footer.mjs
+--- a/toolkit/mozapps/extensions/content/components/recommended-footer.mjs
++++ b/toolkit/mozapps/extensions/content/components/recommended-footer.mjs
+@@ -18,7 +18,7 @@
+           ></button>
+         </div>
+         <addons-promo
+-          imagesrc="chrome://mozapps/skin/extensions/kit-addons.svg"
++          imagesrc="chrome://branding/content/about-logo.svg"
+           imagealignment="end"
+           data-l10n-id="find-more-addons-promo"
+         >
+diff --git a/toolkit/mozapps/extensions/content/components/recommended-themes-footer.mjs b/toolkit/mozapps/extensions/content/components/recommended-themes-footer.mjs
+--- a/toolkit/mozapps/extensions/content/components/recommended-themes-footer.mjs
++++ b/toolkit/mozapps/extensions/content/components/recommended-themes-footer.mjs
+@@ -22,7 +22,7 @@
+           ></button>
+         </div>
+         <addons-promo
+-          imagesrc="chrome://mozapps/skin/extensions/kit-themes.svg"
++          imagesrc="chrome://branding/content/about-logo.svg"
+           imagealignment="end"
+           data-l10n-id="find-more-themes-promo"
+         >

@@ -1,0 +1,27 @@
+diff --git a/browser/themes/shared/addons/unified-extensions.css b/browser/themes/shared/addons/unified-extensions.css
+--- a/browser/themes/shared/addons/unified-extensions.css
++++ b/browser/themes/shared/addons/unified-extensions.css
+@@ -34,18 +34,17 @@
+     align-self: center;
+     /* Guard against the illustration overflowing the panel at larger chrome font sizes. */
+     max-width: 100%;
+-    height: auto;
+-    /* Keep the same box shape as extensions-panel-empty-onboarding.svg (329x162) for
+-     * illustrations with a different native aspect ratio, e.g. extensions-panel-empty.svg. */
+-    aspect-ratio: 329 / 162;
++    width: 128px;
++    height: 128px;
++    aspect-ratio: 1;
+     object-fit: contain;
+ 
+     &.extensions-onboardingpanel-state {
+-      content: url("chrome://browser/skin/addons/extensions-panel-empty-onboarding.svg");
++      content: url("chrome://branding/content/about-logo.svg");
+     }
+ 
+     &.extensions-emptypanel-state {
+-      content: url("chrome://browser/skin/addons/extensions-panel-empty.svg");
++      content: url("chrome://branding/content/about-logo.svg");
+       margin: var(--space-large);
+     }
+   }
