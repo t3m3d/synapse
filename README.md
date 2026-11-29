@@ -248,6 +248,34 @@ Krypton commit `0c9f9a48` or a compatible newer revision. Build with
 `.synapse-build/linux-x86_64/synapse-launcher /absolute/path/to/synapse`.
 The I2P+ profile uses the proxy of an already running local router.
 
+### Install the aarch64 build on KryptOS (ayo)
+
+`tools/build-linux-aarch64.sh` produces
+`dist/synapse-158.0a1-linux-aarch64.tar.xz`. The same build is published as a
+signed ayo package for KryptOS aarch64:
+
+```sh
+sudo ayo update
+sudo ayo install synapse
+synapse
+```
+
+The package installs to `/opt/synapse`, adds `/usr/bin/synapse` and a desktop
+entry, and carries the GTK3/X11/ALSA runtime that the current KryptOS aarch64
+image does not ship. Client configuration (`/etc/kryptoport.conf`):
+
+```sh
+KPPM_TREE_URL="https://github.com/t3m3d/kryptoport-tree.git"
+KPPM_BINREPO_URL="https://repo.kryptoslinux.org/main/dists/omega/main/binary-aarch64"
+KPPM_SIG_VERIFY="require"
+```
+
+The recipe lives in `t3m3d/kryptoport-tree` (`synapse/recipe.ks`) and the
+signed index is staged with `t3m3d/kryptos-repository`
+(`scripts/publish-ayo.py --arch aarch64`). To rebuild the `.kpkg` from a
+packaged tarball, run `tools/package-linux-aarch64-kpkg.sh` on an aarch64
+build host with a KryptOS root mounted at `/mnt/lfs`.
+
 ### Durable agent and sandbox workspace (Archil)
 
 CI runners and sandboxed coding agents discard their file system when a run
