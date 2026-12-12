@@ -6,6 +6,7 @@ import "k:proc_ex"
 import "head:windows"
 import "../core/privacy.k"
 import "../core/i2p.k"
+import "../core/scope.k"
 import "../platform/windows/i2p_probe.k"
 
 func quote(value) {
@@ -123,12 +124,7 @@ func browserPath(workspace) {
 }
 
 func identityFolder(label) {
-    if label == "Personal" { emit "personal" }
-    if label == "Work" { emit "work" }
-    if label == "School" { emit "school" }
-    if label == "Creator" { emit "creator" }
-    if label == "Second account" { emit "second-account" }
-    emit "personal"
+    emit scopeIdentityFolder(scopeIdentity(label))
 }
 
 func profileRoot() {
@@ -140,9 +136,7 @@ func profileRoot() {
 func profilePath(mode, identity) {
     let root = profileRoot()
     if len(root) == 0 { emit "" }
-    let folder = "synapse-" + identityFolder(identity)
-    if mode == "i2p" { folder = i2pProfileFolder(identityFolder(identity)) }
-    emit joinPath(root, folder)
+    emit scopeProfilePath("windows", root, mode, identity)
 }
 
 func enforceI2pProfilePrefs(profile) {
