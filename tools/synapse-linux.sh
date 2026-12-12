@@ -5,19 +5,21 @@ set -euo pipefail
 fail() { printf 'Synapse Linux: %s\n' "$*" >&2; exit 1; }
 
 usage() {
-    printf '%s\n' 'Usage: tools/synapse-linux.sh {apply|build|run|package|build-launcher} [mach arguments...]'
+    printf '%s\n' 'Usage: tools/synapse-linux.sh {apply|build|run|package|build-launcher|build-panels|run-panels} [arguments...]'
     printf '%s\n' 'Set SYNAPSE_FIREFOX_ROOT to a dedicated Firefox checkout on Linux.'
     printf '%s\n' 'Build the optional Wayland launcher with tools/synapse-linux.sh build-launcher.'
+    printf '%s\n' 'Build the SmackUI feature panels with tools/synapse-linux.sh build-panels.'
+    printf '%s\n' 'Run them with run-panels [absoluteProfilePath identity context].'
 }
 
 action=${1:-help}
 case "$action" in
     help|-h|--help) usage; exit 0 ;;
-    apply|build|run|package|build-launcher) shift ;;
+    apply|build|run|package|build-launcher|build-panels|run-panels) shift ;;
     *) usage >&2; exit 2 ;;
 esac
-if [[ "$action" != run && "$action" != build && $# -ne 0 ]]; then
-    fail 'only build and run accept additional arguments'
+if [[ "$action" != run && "$action" != build && "$action" != run-panels && $# -ne 0 ]]; then
+    fail 'only build, run, and run-panels accept additional arguments'
 fi
 [[ "$(uname -s)" == Linux ]] || fail 'run this inside the Linux build host'
 
@@ -39,6 +41,28 @@ if [[ "$action" == build-launcher ]]; then
     mv -fT -- "$stage/synapse-launcher" "$state/synapse-launcher"
     printf 'Built %s\n' "$state/synapse-launcher"
     exit 0
+fi
+
+if [[ "$action" == build-panels ]]; then
+    [[ "$arch" == x86_64 || "$arch" == aarch64 ]] ||
+        fail 'the Choc SmackUI panels target Linux x86-64 or aarch64'
+    compiler=${SYNAPSE_KCC:-kcc}
+    command -v "$compiler" >/dev/null || fail 'set SYNAPSE_KCC to the KryptOS compiler'
+    mkdir -p -- "$state"
+    stage=$(mktemp -d -- "$state/.panels.XXXXXXXX")
+    trap 'rm -rf -- "$stage"' EXIT
+    "$compiler" "$workspace/src/control/linux/feature_panels.ks" -o "$stage/synapse-feature-panels"
+    [[ -x "$stage/synapse-feature-panels" ]] || fail 'the compiler did not produce the feature panels'
+    mv -fT -- "$stage/synapse-feature-panels" "$state/synapse-feature-panels"
+    printf 'Built %s\n' "$state/synapse-feature-panels"
+    exit 0
+fi
+
+if [[ "$action" == run-panels ]]; then
+    [[ "$arch" == x86_64 || "$arch" == aarch64 ]] ||
+        fail 'the Choc SmackUI panels target Linux x86-64 or aarch64'
+    [[ -x "$state/synapse-feature-panels" ]] || fail 'run build-panels first'
+    exec "$state/synapse-feature-panels" "$@"
 fi
 
 [[ -n "${SYNAPSE_FIREFOX_ROOT:-}" ]] || fail 'set SYNAPSE_FIREFOX_ROOT first'

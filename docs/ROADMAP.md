@@ -54,9 +54,36 @@ not a public release.
 - [ ] Register or migrate Objective-K identities into Gecko's selectable-profile
   service without hiding previously created profiles.
 - [ ] Connect Objective-K privacy contexts and diagnostics to engine enforcement.
-- [ ] Implement Firefox native-message framing in pure Krypton.
+- [x] Implement Firefox native-message framing in pure Krypton.
+  (Tracked as P0.1 in [FEATURES-PLAN.md](FEATURES-PLAN.md).)
 - [ ] Bundle an allowlisted Synapse system extension and one-shot Krypton host.
+  (Tracked as P0.2 in [FEATURES-PLAN.md](FEATURES-PLAN.md).)
 - [ ] Add provenance, license, and update-policy reports.
+
+## Product feature plan — Phase 0 → F5
+
+[FEATURES-PLAN.md](FEATURES-PLAN.md) is the source of truth for the five
+features that make Synapse a daily browser. Build order is fixed:
+**Phase 0 → F1 → F3 → F8 → F4 → F5**. Features 2, 6, and 7 from the original
+recommendation list are explicitly out of scope for this plan.
+
+- [x] P0.1 Native-message framing in pure Krypton (M2 item above).
+- [ ] P0.2 Bundle the allowlisted system extension and one-shot Krypton host
+  (M2 item above).
+- [x] P0.3 Context + identity service: `currentScope()` and cross-context
+  refusal with `context.forbidden`.
+- [ ] P0.4 Shared UI shell: `about:workspaces`, `about:vault`, `about:torrents`,
+  `about:apps`, `about:pgp`; sidebar panels for Workspaces, Vault, Torrents.
+  - [x] Linux SmackUI panel shell (owner amendment):
+    `src/core/panel_model.k`, `src/core/panel_view.k`, and
+    `src/control/linux/feature_panels.ks`, built with
+    `tools/synapse-linux.sh build-panels`.
+  - [ ] Gecko chrome for Windows and macOS.
+- [ ] F1 Saved sessions and real workspaces.
+- [ ] F3 Krypton Vault built in (KV4 crypto gate before real passwords).
+- [ ] F8 PGP decrypt + verify (depends on F3).
+- [ ] F4 Native torrents via Orbit (Shield only).
+- [ ] F5 PWAs as isolated app profiles.
 
 ## M3 — Privacy enforcement
 

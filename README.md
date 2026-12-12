@@ -66,16 +66,25 @@ controls, ephemeral profile destruction, and leak tests must all land before
 Blackout can launch. Synapse makes no security certification or classification
 claim for the current build.
 
+## Planned product features
+
+The five features that make Synapse a daily browser — saved workspaces and
+sessions, a built-in local-only Vault, PGP decrypt/verify, native torrents, and
+PWAs as isolated app profiles — are specified in
+[docs/FEATURES-PLAN.md](docs/FEATURES-PLAN.md). The plan is the single source of
+truth for scope, security rules, protocol shape, and acceptance tests. Build
+order is **Phase 0 → F1 → F3 → F8 → F4 → F5**.
+
 ## Repository
 
 ```text
 src/core/            Krypton privacy, navigation, and extension policy
 src/bridge/          Future versioned engine protocol
-src/control/         Objective-K launcher and privacy manager
+src/control/         Objective-K launcher, privacy manager, Linux SmackUI panels
 overlay/             Files applied to the Firefox source checkout
 tools/               KryptScript build and source orchestration
 engine/bridge/       Future custom-embedder ABI
-docs/                Architecture, privacy, extensions, roadmap
+docs/                Architecture, privacy, extensions, roadmap, feature plan
 tests/               Krypton-native contract tests
 ```
 
@@ -108,7 +117,27 @@ rebuilds.
 
 The extension command runs Gecko's existing `browserAction` browser test. Its
 test-only preference overrides and longer timeout allow the local harness to
-run; they do not change Synapse's shipped privacy defaults. `package` produces
+run; they do not change Synapse's shipped privacy defaults.
+
+### Linux feature panels (SmackUI)
+
+The Linux panel shell is a Choc/SmackUI app built from the portable Krypton
+model and view. On a Linux x86-64 or aarch64 host:
+
+```sh
+tools/synapse-linux.sh build-panels
+tools/synapse-linux.sh run-panels
+```
+
+With no arguments it opens the Personal/Shield profile under
+`$XDG_DATA_HOME/synapse/profiles` (or `~/.local/share/synapse/profiles`). Pass
+`absoluteProfilePath identity context` to open another scope, or set
+`SYNAPSE_PROFILE_PATH`, `SYNAPSE_IDENTITY`, and `SYNAPSE_CONTEXT`. The app
+shows the active scope, refuses the Torrents panel outside Shield, and lists
+workspaces from `<profile>/synapse/workspaces.json`. Keyboard: `1`-`5` select
+a panel, Tab/Left/Right cycle, `R` reloads workspaces, Esc quits. These panels
+are the Phase 0 shell; feature actions land as F1, F3, F8, F4, and F5 are
+implemented. `package` produces
 Gecko's ZIP and NSIS outputs; the current copies are
 `dist\Synapse-dev-win64.zip` and `dist\Synapse-dev-win64-setup.exe`.
 `store-dev` performs a fresh build and produces the unsigned development MSIX
