@@ -80,7 +80,7 @@ order is **Phase 0 → F1 → F3 → F8 → F4 → F5**.
 ```text
 src/core/            Krypton privacy, navigation, and extension policy
 src/bridge/          Future versioned engine protocol
-src/control/         Objective-K launcher, privacy manager, Linux SmackUI panels
+src/control/         Objective-K launcher, privacy manager, Linux KapsuleUI panels
 overlay/             Files applied to the Firefox source checkout
 tools/               KryptScript build and source orchestration
 engine/bridge/       Future custom-embedder ABI
@@ -119,9 +119,9 @@ The extension command runs Gecko's existing `browserAction` browser test. Its
 test-only preference overrides and longer timeout allow the local harness to
 run; they do not change Synapse's shipped privacy defaults.
 
-### Linux feature panels (SmackUI)
+### Linux feature panels (KapsuleUI)
 
-The Linux panel shell is a Choc/SmackUI app built from the portable Krypton
+The Linux panel shell is a Choc/KapsuleUI app built from the portable Krypton
 model and view. On a Linux x86-64 or aarch64 host:
 
 ```sh

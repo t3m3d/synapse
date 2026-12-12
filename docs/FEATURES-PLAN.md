@@ -152,7 +152,7 @@ Do not start any feature until Phase 0 is done and its tests pass. Phase 0 close
 - No new toolbar buttons except: Vault (lock/unlock + fill), Workspaces (switcher). Torrents, PWAs, and PGP are reached from the sidebar, the apps menu, or a page action — not from new toolbar buttons.
 
 **Owner amendment (2026-12-11):** on Linux, the five feature panels are built in
-SmackUI (Choc window + SmackView tree) instead of Gecko chrome. The portable
+KapsuleUI (Choc window + SmackView tree) instead of Gecko chrome. The portable
 model and view live in `src/core/panel_model.k` and `src/core/panel_view.k`; the
 Linux host is `src/control/linux/feature_panels.ks` and builds with
 `tools/synapse-linux.sh build-panels`. The Windows/macOS `about:` pages and

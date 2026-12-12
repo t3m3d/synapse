@@ -74,7 +74,7 @@ recommendation list are explicitly out of scope for this plan.
   refusal with `context.forbidden`.
 - [ ] P0.4 Shared UI shell: `about:workspaces`, `about:vault`, `about:torrents`,
   `about:apps`, `about:pgp`; sidebar panels for Workspaces, Vault, Torrents.
-  - [x] Linux SmackUI panel shell (owner amendment):
+  - [x] Linux KapsuleUI panel shell (owner amendment):
     `src/core/panel_model.k`, `src/core/panel_view.k`, and
     `src/control/linux/feature_panels.ks`, built with
     `tools/synapse-linux.sh build-panels`.
